@@ -2,9 +2,9 @@
 
 require __DIR__ . "/includes/config.php";
 require __DIR__ . "/password_rules.php";
+require __DIR__ . "/send_mail.php";
 
 $errors = [];
-$success = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $customerusername = trim($_POST['customerusername'] ?? '');
@@ -12,27 +12,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $confirm = $_POST['confirm'] ?? '';
 
-    //Check if the checkbox was actually sent
     if (!isset($_POST['termsAndConditions'])) {
         $errors[] = "You must agree to terms and conditions to be able to use Eliac";
     }
-    //Check if username is between 3-30 characters
     if (!preg_match('/^[A-Za-z0-9_]{3,30}$/', $customerusername)) {
         $errors[] = "Please provide a username between 3 to 30 characters";
     }
-
     if (!filter_var($customeremail, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Please provide a valid form email address";
     }
-    //Return password rules if password doesn't fit
     if ($problem = password_rules($password)) {
         $errors[] = $problem;
     }
-
     if ($confirm !== $password) {
         $errors[] = "Passwords did not match";
     }
 
+    //Check for an existing username or email
     if (!$errors) {
         $stmt = $conn->prepare("SELECT COUNT(*) FROM customer WHERE customerusername=? OR customeremail=?");
         $stmt->bind_param("ss", $customerusername, $customeremail);
@@ -44,16 +40,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($count > 0) {
             $errors[] = "Username or email already exists. Please choose different username or/and email";
         }
+    }
 
-        if (!$errors) {
-            $hash = password_hash($password, PASSWORD_DEFAULT);
-            $stmt1 = $conn->prepare("INSERT INTO customer(customerusername, customeremail, password_hash) VALUES(?, ?, ?)");
-            $stmt1->bind_param("sss", $customerusername, $customeremail, $hash);
-            $stmt1->execute();
-            $stmt1->close();
-            header("Location:login.php?registered=1");
-            exit;
+    //Create the account and email the verification link
+    if (!$errors) {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $token = bin2hex(random_bytes(32));
+
+        $stmt = $conn->prepare("INSERT INTO customer(customerusername, customeremail, password_hash, verify_token) VALUES(?, ?, ?, ?)");
+        $stmt->bind_param("ssss", $customerusername, $customeremail, $hash, $token);
+        $stmt->execute();
+        $stmt->close();
+
+        $link = "http://localhost/eliac/verify.php?token=" . urlencode($token);
+        $body = "<p>Hi " . htmlspecialchars($customerusername) . ",</p>"
+            . "<p>Welcome to Eliac! <a href=\"" . htmlspecialchars($link) . "\">Click here to verify your email</a>.</p>";
+
+        if (!send_mail($customeremail, $customerusername, "Verify your Eliac account", $body)) {
+            error_log("Verification email failed for " . $customeremail);
         }
+
+        header("Location: login.php?registered=1");
+        exit;
     }
 }
 
@@ -69,24 +77,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/register.css">
-
-
 </head>
 
 <body>
     <main>
         <?php
-        $popupMessages = [];
+        $popupMessages = $errors;
         $popupType = 'error';
-
-        if (!empty($errors)) {
-            $popupMessages = $errors;
-            $popupType = 'error';
-        } elseif (!empty($success)) {
-            $popupMessages = [$success];
-            $popupType = 'success';
-        }
-
         require __DIR__ . '/popup.php';
         ?>
         <header>
@@ -114,22 +111,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <label>
                     <input type="checkbox" name="termsAndConditions" required>
-                    <a href="terms.php"> Agree to Terms and Conditions </a>
+                    <a href="footer/terms.php"> Agree to Terms and Conditions </a>
                 </label>
 
                 <button type="submit">Register</button>
             </form>
         </div>
     </main>
+
     <footer>
         <ul>
             <li><a href="footer/terms.php">Terms & Conditions</a></li>
-            <li><a href="footer/privacy.php">Privacy Policy</a></li>
-            <li><a href="footer/credits.php">Credits</a></li>
-            <li><a href="footer/about.php">About</a></li>
-        </ul>
-        <p>Includes data &copy; <a href="https://world.openfoodfacts.org">Open Food Facts</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
-    </footer>
-</body>
-
-</html>
+            <li><a href="footer/privacy.php">Privacy

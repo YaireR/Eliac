@@ -41,7 +41,7 @@ session_destroy();
     <meta charset="UTF-8">
     <title>Signed Out</title>
 
-    <link rel="stylesheet" href="css/signout.css">
+    <link rel="stylesheet" href="css/logout.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/header.css">
 

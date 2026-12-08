@@ -1,46 +1,40 @@
 <?php
-
-require __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $customerEmail = filter_var(trim($_POST['customeremail'] ?? ''), FILTER_SANITIZE_EMAIL);
-    $customerUsername = trim(str_replace(["\r", "\n"], '', $_POST['customerusername'] ?? ''));
-
-    if (!filter_var($customerEmail, FILTER_VALIDATE_EMAIL)) {
-        echo "Invalid email address.";
-        exit;
-    }
-
+function send_mail($toEmail, $toName, $subject, $htmlBody, $altBody = '')
+{
     $mail = new PHPMailer(true);
 
     try {
+        // Writes the full SMTP conversation to the PHP error log. Remove once it works.
+        $mail->SMTPDebug   = SMTP::DEBUG_SERVER;
+        $mail->Debugoutput = 'error_log';
+
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = ''; //your email
-        $mail->Password   = ''; //your password
+        $mail->Username   = 'yaireruizmartinez@isu.edu';
+        $mail->Password   = 'ixwaqhzcneurbneo'; // app password
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
         $mail->Port       = 465;
+        $mail->CharSet    = 'UTF-8';
 
-       
-        $mail->setFrom('', 'Eliac');
-        
-        $mail->addAddress($customerEmail, $customerUsername);
+        $mail->setFrom('yaireruizmartinez@isu.edu', 'Eliac');
+        $mail->addAddress($toEmail, $toName);
 
         $mail->isHTML(true);
-        $mail->Subject = "Account Authentication";
-        $mail->Body    = "Hello " . htmlspecialchars($customerUsername) . ",<br><br>Here is your authentication details in <b>bold!</b>";
-        $mail->AltBody = "Hello " . $customerUsername . ", Here is your authentication details.";
+        $mail->Subject = $subject;
+        $mail->Body    = $htmlBody;
+        $mail->AltBody = $altBody !== '' ? $altBody : strip_tags($htmlBody);
 
         $mail->send();
-
-        echo "Message sent to " . htmlspecialchars($customerEmail);
-
+        return true;
     } catch (Exception $e) {
-        echo "Email send failed due to: " . $mail->ErrorInfo;
+        error_log("Mail failed: " . $mail->ErrorInfo);
+        return false;
     }
 }
-?>

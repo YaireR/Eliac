@@ -15,7 +15,10 @@ if ($account) {
     if (empty($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(32));
     }
-    $stmt = $pdo->prepare("SELECT shoppinglistid, listname FROM shoppinglist WHERE customerid = ? ORDER BY listname");
+    $stmt = $pdo->prepare("SELECT shoppinglistid, listname 
+    FROM shoppinglist 
+    WHERE customerid = ? 
+    ORDER BY listname");
     $stmt->execute([$account['customerid']]);
     $myLists = $stmt->fetchAll();
     $listFlash = $_SESSION['list_flash'] ?? null;
