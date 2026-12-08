@@ -1,0 +1,269 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #CBC3E3;
+}
+
+/* Header */
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.left-header h1 a {
+    text-decoration: none;
+    color: black;
+}
+
+#menuBtn {
+    font-size: 1.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: min(18.5rem, 85%);
+    height: 100%;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background: #2f2746;
+    color: white;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .4s ease, visibility .4s;
+}
+
+.sidebar.active {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 0.2rem 0 0.6rem rgba(0, 0, 0, .2);
+}
+
+.sidebar-search,
+.dropdown-btn {
+    width: 100%;
+    font-size: 1rem;
+}
+
+.sidebar-search {
+    padding: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.dropdown-btn {
+    padding: 0.75rem;
+    border: none;
+    background: #CBC3E3;
+    color: black;
+    cursor: pointer;
+}
+
+.category-content {
+    display: none;
+    flex-direction: column;
+    padding: 0.65rem;
+}
+
+.category-content.active {
+    display: flex;
+}
+
+.sidebar h3 {
+    margin-top: 1.5rem;
+}
+
+.sidebar label {
+    display: block;
+    margin: .5rem 0;
+    padding: .25rem 0;
+}
+
+.sidebar button[type="submit"],
+.sidebar a {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    background: #CBC3E3;
+    color: black;
+    border: 0.125rem solid #CBC3E3;
+    border-radius: 0.4rem;
+}
+
+.sidebar button[type="submit"]:hover,
+.sidebar a:hover {
+    background: white;
+    border-color: white;
+}
+
+/* Product grid */
+.dashboard-content {
+    flex: 1;
+    padding: clamp(1rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+    align-content: start;
+}
+
+.dashboard-content>h2,
+.dashboard-content>p {
+    grid-column: 1 / -1;
+}
+
+/* Product box */
+.product {
+    min-width: 0;
+    max-width: 44rem;
+    padding: 1rem 1.25rem;
+    overflow-wrap: anywhere;
+    background: white;
+    color: #222;
+    border: 0.0625rem solid #d0d0d0;
+    border-radius: 0.65rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, .08);
+}
+
+.product:hover {
+    box-shadow: 0 0.25rem 0.9rem rgba(0, 0, 0, .15);
+}
+
+.product h3 {
+    margin: 0 0 0.65rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.0625rem solid #e5e5e5;
+}
+
+.product p {
+    margin: 0.4rem 0;
+    line-height: 1.5;
+}
+
+.product ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0.65rem 0.75rem;
+    background: #f5f7f6;
+    border-radius: 0.4rem;
+}
+
+.product li {
+    padding: 0.2rem 0;
+}
+
+/* Add to list */
+.add-list {
+    margin-top: 0.75rem;
+}
+
+.add-list summary {
+    padding: 0.6rem;
+    text-align: center;
+    background: #CBC3E3;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.add-list label {
+    display: block;
+    margin-top: 0.6rem;
+}
+
+.add-list label[hidden] {
+    display: none;
+}
+
+.add-list select,
+.add-list input,
+.add-list button {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+}
+
+.add-list button {
+    margin-top: 0.75rem;
+    background: #2f2746;
+    color: white;
+    border: 0;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.product .ok {
+    color: #14602b;
+}
+
+.product .bad {
+    color: #9b1c1c;
+}
+
+
+/* Main search bar */
+.search-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-bar input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    font-size: 1.1rem;
+    border: 0.0625rem solid #d0d0d0;
+    border-radius: 0.4rem;
+}
+
+.search-bar button {
+    padding: 0.8rem 1.25rem;
+    font: inherit;
+    background: #2f2746;
+    color: white;
+    border: 0;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+
+/* Products that contain something being avoided */
+.product.warn {
+    background: #DFFF99;
+    border-color: #d4a900;
+}
+
+.product.warn h3 {
+    border-bottom-color: #d4a900;
+}
+
+.product.warn ul {
+    background: #fffbe0;
+}
+
+.product .warn-note {
+    padding: 0.5rem 0.65rem;
+    background: #DFFF99;
+    border-radius: 0.4rem;
+}

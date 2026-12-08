@@ -1,0 +1,199 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #CBC3E3;
+}
+
+.manage {
+    flex: 1;
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.manage section {
+    background: white;
+    color: #222;
+    border-radius: 0.65rem;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.manage label {
+    display: block;
+    margin: 0.65rem 0;
+}
+
+.manage input,
+.manage select,
+.manage textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6rem;
+    font: inherit;
+}
+
+.manage .check input {
+    display: inline;
+    width: auto;
+    margin-right: 0.4rem;
+}
+
+.manage button {
+    padding: 0.65rem 1rem;
+    font: inherit;
+    background: #2f2746;
+    color: white;
+    border: 0;
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.manage .danger {
+    background: #9b1c1c;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 0.0625rem solid #ddd;
+}
+
+.ok,
+.bad {
+    background: white;
+    padding: 0.75rem;
+    border-radius: 0.4rem;
+}
+
+.ok {
+    color: #14602b;
+}
+
+.bad {
+    color: #9b1c1c;
+}
+
+.manage .row input[type="number"] {
+    display: inline-block;
+    width: 5rem;
+    margin-right: 0.4rem;
+}
+
+
+/* Two-column layout for the Manage page */
+.manage.two-col {
+    width: min(100%, 72rem);
+    columns: 2;
+    column-gap: 1.25rem;
+}
+
+.manage.two-col > h2,
+.manage.two-col > p {
+    column-span: all;
+    margin-bottom: 1rem;
+}
+
+.manage.two-col section {
+    break-inside: avoid;
+}
+
+/* One column on narrow screens */
+@media (max-width: 50rem) {
+    .manage.two-col {
+        columns: 1;
+    }
+}
+
+.manage .scroll {
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.manage fieldset {
+    margin: 0.65rem 0;
+    padding: 0.5rem 0.75rem;
+}
+
+.manage label[hidden] {
+    display: none;
+}
+
+/* Required-field star */
+.req {
+    color: #c00000;
+    font-weight: bold;
+}
+
+
+/* Accordion cards */
+.manage.two-col section.is-accordion {
+    padding: 0;
+}
+
+.manage .card-tile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.1rem 1rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-align: left;
+    color: #222;
+    background: white;
+    border-radius: 0.65rem;
+}
+
+.manage .card-tile:hover {
+    background: #f1eef8;
+}
+
+.manage .card-arrow {
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+}
+
+.manage .is-open > .card-tile {
+    color: white;
+    background: #2f2746;
+    border-radius: 0.65rem 0.65rem 0 0;
+}
+
+.manage .is-open > .card-tile .card-arrow {
+    transform: rotate(180deg);
+}
+
+.manage .card-body {
+    padding: 1rem;
+}
+
+.manage .card-body[hidden] {
+    display: none;
+}
+
+.manage a.button {
+    padding: 0.5rem 0.9rem;
+    color: white;
+    background: #2f2746;
+    border-radius: 0.4rem;
+    text-decoration: none;
+}
+
+#makeList{
+    text-decoration: none;
+}

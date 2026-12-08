@@ -1,0 +1,36 @@
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.popup-box {
+    background: #fff;
+    width: 90%;
+    max-width: 20em;
+    padding: 2em 2em;
+    border-radius: 2rem;
+    border-top: 2rem solid rgb(131, 42, 19);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.popup-success { 
+    border-top-color: #2a9d4b; 
+}
+
+.popup-box h3 { 
+    margin-top: 0; 
+}
+.popup-box ul {
+    padding: .5rem;
+ }
+
+.popup-box button {
+    float: right;
+    padding: .5rem .5rem;
+    cursor: pointer;
+}

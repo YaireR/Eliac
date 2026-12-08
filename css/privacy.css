@@ -1,0 +1,21 @@
+body{
+    background-color: #CBC3E3;
+}
+
+.content{
+    width:80%;
+    max-width:1000px;
+    margin:4rem auto;
+    background:white;
+    padding:3rem;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.content h2{
+    margin-bottom:2rem;
+}
+
+.content p{
+    line-height:1.8;
+    margin-bottom:1rem;
+}

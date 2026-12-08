@@ -1,0 +1,23 @@
+body{
+    background-color: #CBC3E3;
+}
+
+.signout-box{
+    text-align:center;
+    margin-top:8rem;
+    width:80%;
+    max-width:1000px;
+    margin:4rem auto;
+    background:white;
+    padding:3rem;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.signout-box a{
+    display:inline-block;
+    margin-top:1rem;
+    text-decoration:none;
+    background:#CBC3E3;
+    color:white;
+    padding:12px 20px;
+}

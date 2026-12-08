@@ -1,0 +1,42 @@
+body {
+    background-color: #CBC3E3;
+}
+
+.form-container {
+    max-width: 25rem;
+    margin: 5rem auto;
+    background: white;
+    padding: 3rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+    text-align: center;
+}
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+form a{
+    color: black;
+}
+input {
+    padding: 1rem;
+}
+
+button {
+    background: #CBC3E3;
+    color: black;
+    border: none;
+    padding: 1rem;
+    cursor: pointer;
+}
+.hint {
+    margin-top: -0.5rem;
+    font-size: 0.85rem;
+    color: #555;
+    text-align: left;
+}

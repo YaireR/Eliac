@@ -1,0 +1,27 @@
+body{
+    background-color: #CBC3E3;
+}
+
+.account-card{
+    max-width:20em;
+    margin:4rem auto;
+    background:white;
+    padding:2rem;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+.account-card ul, li{
+    list-style-type: none;
+}
+.account-card button{
+    margin-top:1rem;
+    padding:10px 20px;
+}
+.account-card, button, a{
+    text-decoration: none;
+    color:#333;
+    text-align: center;
+}
+.h2, .h3{
+    padding-bottom: 1rem;
+    text-align: left;
+}
